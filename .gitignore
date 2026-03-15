@@ -1,0 +1,11 @@
+node_modules/
+.angular/
+dist/
+.DS_Store
+*.pkl
+Dataset/
+backend/node_modules/
+frontend/node_modules/
+model/__pycache__/
+*.env
+.env
