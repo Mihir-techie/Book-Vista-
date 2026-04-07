@@ -1,0 +1,31 @@
+<div class="catalog-header">
+  <h2 *ngIf="!searchQuery">Discover Your Next Great Read</h2>
+  <h2 *ngIf="searchQuery">Search Results for "{{ searchQuery }}"</h2>
+</div>
+
+<div *ngIf="loading" class="books-grid">
+  <!-- Show 10 skeleton loaders while waiting for API -->
+  <div class="card book-card skeleton-card" *ngFor="let i of [1,2,3,4,5,6,7,8,9,10]">
+    <div class="skeleton-img"></div>
+    <div class="book-info">
+      <div class="skeleton-text skeleton-title"></div>
+      <div class="skeleton-text skeleton-title short"></div>
+      <div class="skeleton-text skeleton-author"></div>
+      <div class="book-footer" style="margin-top: 2rem;">
+        <div class="skeleton-text skeleton-price"></div>
+        <div class="skeleton-text skeleton-btn"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!loading && books.length === 0" class="empty-state">
+  <h3>No books found.</h3>
+  <p>Try adjusting your search terms.</p>
+</div>
+
+<div *ngIf="!loading && books.length > 0" class="books-grid">
+  <div *ngFor="let book of books">
+    <app-book-card [book]="book" (addToCart)="addToCart($event)"></app-book-card>
+  </div>
+</div>

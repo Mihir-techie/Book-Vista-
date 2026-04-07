@@ -1,0 +1,38 @@
+<nav class="navbar glass">
+  <div class="container navbar-container">
+    <a routerLink="/" class="navbar-brand">
+      <span class="gradient-text">Book</span>Vista
+    </a>
+    
+    <div class="search-bar">
+      <input 
+        type="text" 
+        class="input-field" 
+        placeholder="Search for books, authors..." 
+        [(ngModel)]="searchQuery"
+        (keyup.enter)="onSearch()"
+      >
+    </div>
+    
+    <div class="nav-links">
+      <button class="icon-btn theme-toggle" (click)="toggleTheme()" [attr.aria-label]="isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'">
+        <span *ngIf="!isDarkMode">🌙</span>
+        <span *ngIf="isDarkMode">☀️</span>
+      </button>
+
+      <a routerLink="/cart" class="nav-item cart-icon">
+        🛒 Cart <span class="badge" *ngIf="cartItemCount > 0">{{ cartItemCount }}</span>
+      </a>
+      
+      <ng-container *ngIf="isLoggedIn; else loggedOut">
+        <span class="nav-greeting">Hi, {{ userName }}</span>
+        <button class="btn-secondary btn-sm" (click)="logout()">Logout</button>
+      </ng-container>
+      
+      <ng-template #loggedOut>
+        <a routerLink="/login" class="btn-secondary btn-sm nav-btn">Login</a>
+        <a routerLink="/register" class="btn-primary btn-sm nav-btn">Register</a>
+      </ng-template>
+    </div>
+  </div>
+</nav>

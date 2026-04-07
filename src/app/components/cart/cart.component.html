@@ -1,0 +1,56 @@
+<div class="cart-container card">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <span class="cart-count">{{ cartItems.length }} items</span>
+  </div>
+
+  <div *ngIf="successMessage" class="alert success">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="alert error">{{ errorMessage }}</div>
+
+  <div *ngIf="cartItems.length === 0 && !successMessage" class="empty-cart">
+    <h3>Your cart is empty</h3>
+    <p>Discover thousands of books and find your next great read.</p>
+    <button class="btn-primary mt-4" routerLink="/">Browse Catalog</button>
+  </div>
+
+  <div *ngIf="cartItems.length > 0" class="cart-content">
+    <div class="cart-items">
+      <div class="cart-item" *ngFor="let item of cartItems; let i = index">
+        <div class="item-img-container">
+          <img [src]="item.coverImage" [alt]="item.title" class="item-img">
+        </div>
+        <div class="item-details">
+          <h4 class="item-title">{{ item.title }}</h4>
+          <p class="item-author">{{ item.author }}</p>
+          <button class="btn-text danger-text" (click)="removeItem(i)">Remove</button>
+        </div>
+        <div class="item-price">
+          ${{ item.price | number:'1.2-2' }}
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-summary glass">
+      <h3>Order Summary</h3>
+      <div class="summary-row">
+        <span>Items ({{ cartItems.length }}):</span>
+        <span>${{ total | number:'1.2-2' }}</span>
+      </div>
+      <div class="summary-row total-row">
+        <span>Total:</span>
+        <span class="gradient-text">${{ total | number:'1.2-2' }}</span>
+      </div>
+      
+      <button 
+        class="btn-primary full-width mt-4" 
+        (click)="checkout()" 
+        [disabled]="processing">
+        {{ processing ? 'Processing...' : 'Proceed to Checkout' }}
+      </button>
+
+      <div class="login-prompt" *ngIf="!user">
+        You need to be logged in to checkout. You will be redirected to login.
+      </div>
+    </div>
+  </div>
+</div>

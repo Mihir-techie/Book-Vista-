@@ -1,0 +1,14 @@
+<div class="card book-card">
+  <div class="book-cover pointer" [routerLink]="['/book', book.title]">
+    <img [src]="book.coverImage || book.image" [alt]="book.title" loading="lazy" (error)="$event.target.src='https://via.placeholder.com/400x600?text=' + book.title">
+    <div class="category-badge" *ngIf="book.category">{{ book.category }}</div>
+  </div>
+  <div class="book-info">
+    <h3 class="book-title pointer" [routerLink]="['/book', book.title]">{{ book.title }}</h3>
+    <p class="book-author">by {{ book.author }}</p>
+    <div class="book-footer">
+      <span class="book-price">${{ book.price | number:'1.2-2' }}</span>
+      <button class="btn-primary btn-sm add-btn" (click)="onAddToCart()">Add to Cart</button>
+    </div>
+  </div>
+</div>

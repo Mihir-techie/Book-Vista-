@@ -1,0 +1,63 @@
+<div class="details-container">
+  
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading Book Details...</p>
+  </div>
+
+  <div *ngIf="!loading && bookDetails" class="book-card card glass main-book">
+    <div class="book-cover-large">
+      <img [src]="bookDetails.image || bookDetails.coverImage" [alt]="bookDetails.title" loading="lazy" (error)="$event.target.src='https://via.placeholder.com/400x600?text=' + bookDetails.title">
+    </div>
+    
+    <div class="book-info-large">
+      <h1 class="gradient-text">{{ bookDetails.title }}</h1>
+      <h3 class="author-label">by {{ bookDetails.author }}</h3>
+      
+      <div class="price-tag">${{ (bookDetails.price || 15.99) | number:'1.2-2' }}</div>
+      
+      <p class="description">
+        {{ bookDetails.description || 'Experience the highly anticipated story of ' + bookDetails.title + ', beautifully crafted to keep you turning the pages. A must-read powered by BookVista.' }}
+      </p>
+
+      <div class="action-buttons">
+        <button class="btn-primary" (click)="addToCart()">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="recommendations-section">
+    <h2>Because you viewed <strong>{{ bookTitle }}</strong>...</h2>
+    
+    <div *ngIf="loadingRecs" class="books-grid mt-4">
+      <div class="card book-card skeleton-card" *ngFor="let i of [1,2,3,4,5]">
+        <div class="skeleton-img"></div>
+        <div class="book-info">
+          <div class="skeleton-text skeleton-title"></div>
+          <div class="skeleton-text skeleton-author"></div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!loadingRecs && recommendations.length === 0" class="empty-state">
+      <p>No machine learning recommendations available for this book.</p>
+    </div>
+
+    <div *ngIf="!loadingRecs && recommendations.length > 0" class="books-grid mt-4">
+      <div class="card book-card" *ngFor="let rec of recommendations">
+        <div class="book-cover pointer" [routerLink]="['/book', rec.title]">
+          <img [src]="rec.image" [alt]="rec.title" loading="lazy" (error)="$event.target.src='https://via.placeholder.com/400x600?text=' + rec.title">
+        </div>
+        <div class="book-info">
+          <h3 class="book-title pointer" [routerLink]="['/book', rec.title]">{{ rec.title }}</h3>
+          <p class="book-author">by {{ rec.author }}</p>
+          <div class="book-footer">
+            <span class="book-price">$15.99</span>
+            <button class="btn-primary btn-sm add-btn" (click)="addRecToCart(rec)">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,60 @@
+<div class="auth-container">
+  <div class="card auth-card glass">
+    <div class="auth-header">
+      <h2>Create Account</h2>
+      <p>Join BookVista to start exploring</p>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert error">{{ errorMessage }}</div>
+
+    <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+      <div class="form-group">
+        <label class="form-label" for="name">Full Name</label>
+        <input 
+          type="text" 
+          id="name" 
+          name="name" 
+          class="input-field" 
+          [(ngModel)]="name" 
+          required
+          placeholder="John Doe">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          class="input-field" 
+          [(ngModel)]="email" 
+          required
+          placeholder="your@email.com">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          class="input-field" 
+          [(ngModel)]="password" 
+          required
+          minlength="6"
+          placeholder="••••••••">
+      </div>
+
+      <button 
+        type="submit" 
+        class="btn-primary auth-submit" 
+        [disabled]="!registerForm.valid || loading">
+        {{ loading ? 'Creating Account...' : 'Sign Up' }}
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a routerLink="/login">Log in</a>
+    </div>
+  </div>
+</div>
